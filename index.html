@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cubicle Allocator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login" class="login">
+        <div class="loginbox">
+            <div class="logo">SCA</div>
+            <p class="eyebrow">TRAVARSA TECHNOLOGY</p>
+            <h1>Smart Cubicle Allocator</h1>
+            <p class="muted">Sign in to manage daily seating.</p>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input id="username" required placeholder="Username">
+
+                <label>Password</label>
+                <input id="password" type="password" required placeholder="Password">
+
+                <p id="loginError" class="error hidden">
+                    Incorrect login details.
+                </p>
+
+                <button class="primary wide">Sign in →</button>
+            </form>
+            <small class="muted">Demo login: admin / admin123</small>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+
+        <aside id="sidebar">
+            <div class="sidebrand">
+                <span class="logo mini">SCA</span>
+                <b>Smart Cubicle</b>
+            </div>
+
+            <nav>
+                <button data-view="dashboard" class="active">▦ Dashboard</button>
+                <button data-view="candidates">♙ Candidates</button>
+                <button data-view="seating">▤ Seating Plan</button>
+                <button data-view="history">◷ History</button>
+            </nav>
+
+            <button id="logout" class="logout">↪ Log out</button>
+        </aside>
+
+        <main>
+            <header>
+                <button id="menu" class="menu">☰</button>
+                <div>
+                    <p class="eyebrow">WORKSPACE</p>
+                    <h2 id="title">Dashboard</h2>
+                </div>
+                <span id="today" class="muted"></span>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="view">
+                <div class="hero">
+                    <div>
+                        <p class="eyebrow">SEATING MANAGEMENT</p>
+                        <h1>Good day, Admin.</h1>
+                        <p>Organize your team with balanced, conflict-aware seating.</p>
+                    </div>
+                    <span class="heroicon">▦</span>
+                </div>
+
+                <div class="stats">
+                    <article><small>Total Candidates</small><strong id="total">22</strong></article>
+                    <article><small>Total Cubicles</small><strong id="cubicles">6</strong></article>
+                    <article><small>Web Development</small><strong id="web">18</strong></article>
+                    <article><small>Digital Marketing</small><strong id="marketing">4</strong></article>
+                </div>
+
+                <div class="columns">
+                    <article class="panel">
+                        <p class="eyebrow">QUICK ACTIONS</p>
+                        <h3>Manage workspace</h3>
+                        <div class="quick">
+                            <button data-go="seating">✧ Generate seating
+                                <small>Create a new arrangement</small>
+                            </button>
+                            <button data-go="candidates">＋ Manage candidates
+                                <small>Add or update team members</small>
+                            </button>
+                            <button data-go="history">◷ View history
+                                <small>Review saved plans</small>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <p class="eyebrow">ALLOCATION LOGIC</p>
+                        <h3>Seating rules</h3>
+                        <ul>
+                            <li>Maximum 4 candidates per cubicle</li>
+                            <li>At least one 2028 candidate per cubicle</li>
+                            <li>Maximum one Digital Marketing candidate</li>
+                            <li>No repeated pairs from previous saved day</li>
+                            <li>Every candidate assigned only once</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <article class="panel">
+                    <p class="eyebrow">LATEST ACTIVITY</p>
+                    <h3>Recent seating plan</h3>
+                    <div id="recent" class="empty">No seating plan saved yet.</div>
+                </article>
+            </section>
+
+            <!-- CANDIDATES -->
+            <section id="candidates" class="view hidden">
+                <div class="heading">
+                    <div>
+                        <p class="eyebrow">TEAM DIRECTORY</p>
+                        <h1>Candidate management</h1>
+                        <p class="muted">Add, edit, search and manage candidates.</p>
+                    </div>
+                    <button id="add" class="primary">＋ Add candidate</button>
+                </div>
+
+                <div class="stats compact">
+                    <article><small>Total</small><strong id="ctotal">22</strong></article>
+                    <article><small>Web Development</small><strong id="cweb">18</strong></article>
+                    <article><small>Digital Marketing</small><strong id="cmkt">4</strong></article>
+                    <article><small>Passing year 2028</small><strong id="c2028">11</strong></article>
+                </div>
+
+                <article class="panel">
+                    <div class="toolbar">
+                        <input id="search" placeholder="Search candidate...">
+                        <select id="deptFilter">
+                            <option value="all">All departments</option>
+                            <option>Web Development</option>
+                            <option>Digital Marketing</option>
+                        </select>
+                        <select id="yearFilter">
+                            <option value="all">All years</option>
+                            <option>2027</option>
+                            <option>2028</option>
+                        </select>
+                        <button id="export" class="secondary">↓ Export CSV</button>
+                    </div>
+
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Department</th>
+                                    <th>Passing year</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <small id="shown" class="muted"></small>
+                </article>
+            </section>
+
+            <!-- SEATING -->
+            <section id="seating" class="view hidden">
+                <div class="heading">
+                    <div>
+                        <p class="eyebrow">SMART ALLOCATION</p>
+                        <h1>Generate seating plan</h1>
+                        <p class="muted">Random allocation with your team's seating rules.</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="datebar">
+                        <div>
+                            <h3>Daily seating allocation</h3>
+                            <p class="muted">Previous saved seating is used to avoid repeating pairs.</p>
+                        </div>
+                        <label>Seating date
+                            <input type="date" id="seatDate">
+                        </label>
+                    </div>
+
+                    <div class="tags">
+                        <span>Max 4 per cubicle</span>
+                        <span>At least 1 from 2028</span>
+                        <span>Max 1 Marketing</span>
+                        <span>No repeated pairs</span>
+                    </div>
+
+                    <button id="generate" class="primary wide">
+                        ✧ Generate random seating
+                    </button>
+                    <p id="message" class="message hidden"></p>
+                </article>
+
+                <div id="result" class="hidden">
+                    <div class="heading">
+                        <div>
+                            <p class="eyebrow">ALLOCATION RESULT</p>
+                            <h2>Your seating arrangement</h2>
+                            <p id="summary" class="muted"></p>
+                        </div>
+                        <div>
+                            <button id="print" class="secondary">Print</button>
+                            <button id="save" class="primary">Save seating plan</button>
+                        </div>
+                    </div>
+                    <div id="groups" class="groups"></div>
+                </div>
+            </section>
+
+            <!-- HISTORY -->
+            <section id="history" class="view hidden">
+                <div class="heading">
+                    <div>
+                        <p class="eyebrow">RECORDS</p>
+                        <h1>Seating history</h1>
+                        <p class="muted">Saved daily seating arrangements.</p>
+                    </div>
+                    <button id="clear" class="secondary">Clear history</button>
+                </div>
+                <div id="historyList"></div>
+            </section>
+
+            <footer>Smart Cubicle Allocator · Internal workspace tool</footer>
+        </main>
+    </div>
+
+    <!-- ADD / EDIT CANDIDATE MODAL -->
+    <div id="modal" class="overlay hidden">
+        <form id="candidateForm" class="modalbox">
+            <button type="button" id="close" class="x">×</button>
+            <p class="eyebrow">CANDIDATE DETAILS</p>
+            <h3 id="formTitle">Add candidate</h3>
+
+            <input type="hidden" id="editId">
+
+            <label>Full name</label>
+            <input id="name" required maxlength="70" placeholder="Full name">
+
+            <label>Department</label>
+            <select id="department">
+                <option>Web Development</option>
+                <option>Digital Marketing</option>
+            </select>
+
+            <label>Passing year</label>
+            <select id="year">
+                <option>2027</option>
+                <option>2028</option>
+            </select>
+
+            <button class="primary wide">Save candidate</button>
+        </form>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
